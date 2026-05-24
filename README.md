@@ -1,9 +1,8 @@
 # Extension Cooldown
 
-[![Open VSX Version](https://img.shields.io/open-vsx/v/valmet083/extension-cooldown)](https://open-vsx.org/extension/valmet083/extension-cooldown)
 [![Open VSX Downloads](https://img.shields.io/open-vsx/dt/valmet083/extension-cooldown)](https://open-vsx.org/extension/valmet083/extension-cooldown)
 
-Extension Cooldown delays VS Code extension updates until the newest available version has aged past a configurable cooldown period.
+Extension Cooldown delays editor extension updates until the newest available version has aged past a configurable cooldown period.
 
 This is useful when you want to avoid installing extension updates immediately after release, while still keeping a visible list of updates that are ready or waiting.
 
@@ -13,13 +12,13 @@ This is useful when you want to avoid installing extension updates immediately a
 - Separates updates into "Ready to update" and "In cooldown".
 - Lets you install one ready update, install all ready updates, or skip a specific version.
 - Supports a global cooldown, per-extension overrides, ignored extensions, and optional pre-release handling.
-- Warns when VS Code built-in extension auto-update is enabled, because that can bypass the cooldown.
+- Warns when built-in extension auto-update is enabled, because that can bypass the cooldown.
 
 ## Important setup
 
-VS Code's built-in `extensions.autoUpdate` setting can install extension updates before this extension has a chance to apply the cooldown.
+The built-in `extensions.autoUpdate` setting can install extension updates before this extension has a chance to apply the cooldown.
 
-Use the `Extension Cooldown: Disable VS Code Built-in Auto-Update` command, or set this manually:
+Use the built-in auto-update disable command, or set this manually:
 
 ```json
 {
@@ -34,7 +33,7 @@ Use the `Extension Cooldown: Disable VS Code Built-in Auto-Update` command, or s
 - `Extension Cooldown: Set Cooldown Days`
 - `Extension Cooldown: Toggle Auto-Install After Cooldown`
 - `Extension Cooldown: Toggle Include Pre-Release`
-- `Extension Cooldown: Disable VS Code Built-in Auto-Update`
+- `Extension Cooldown: Disable Built-in Auto-Update`
 
 The Extension Cooldown activity bar view also includes refresh, install, skip, and update-all actions.
 
@@ -62,6 +61,6 @@ Extension Cooldown checks Open VSX by default. You can point it at a compatible 
 ## Limitations
 
 - The extension needs network access to check Open VSX.
-- Extensions that are available only on the Visual Studio Marketplace are not managed.
+- Extensions that are not available on Open VSX are not managed.
 - Registry URL settings are application-scoped so a workspace cannot silently redirect update checks to a custom host.
 - If another tool updates extensions independently, those updates can bypass the cooldown.
