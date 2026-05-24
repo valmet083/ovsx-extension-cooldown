@@ -1,5 +1,3 @@
-export type RegistryKind = 'visualstudio' | 'openvsx';
-
 export interface RegistryVersion {
   version: string;
   lastUpdated: string;
@@ -17,8 +15,6 @@ export interface CooldownConfig {
   includePreRelease: boolean;
   perExtensionOverride: Record<string, number>;
   ignored: string[];
-  registry: RegistryKind;
-  visualStudioMarketplaceUrl: string;
   openVsxUrl: string;
 }
 
@@ -28,7 +24,6 @@ export interface PendingUpdate {
   latestVersion: string;
   ageDays: number;
   requiredDays: number;
-  registry: RegistryKind;
   installTargets: SerializedInstallTarget[];
 }
 

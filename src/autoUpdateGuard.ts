@@ -1,25 +1,25 @@
 import * as vscode from 'vscode';
 
-const VSCODE_SCOPE = 'extensions';
+const EXTENSIONS_SCOPE = 'extensions';
 const AUTO_UPDATE_KEY = 'autoUpdate';
 
-export function readVsCodeAutoUpdate(): boolean | 'onlyEnabledExtensions' {
+export function readBuiltInAutoUpdate(): boolean | 'onlyEnabledExtensions' {
   const v = vscode.workspace
-    .getConfiguration(VSCODE_SCOPE)
+    .getConfiguration(EXTENSIONS_SCOPE)
     .get<boolean | string>(AUTO_UPDATE_KEY);
   if (v === 'onlyEnabledExtensions') return 'onlyEnabledExtensions';
   return v === true;
 }
 
-export function isVsCodeAutoUpdateActive(): boolean {
-  const v = readVsCodeAutoUpdate();
+export function isBuiltInAutoUpdateActive(): boolean {
+  const v = readBuiltInAutoUpdate();
   return v === true || v === 'onlyEnabledExtensions';
 }
 
-export async function disableVsCodeAutoUpdate(
+export async function disableBuiltInAutoUpdate(
   output: vscode.OutputChannel,
 ): Promise<void> {
-  const cfg = vscode.workspace.getConfiguration(VSCODE_SCOPE);
+  const cfg = vscode.workspace.getConfiguration(EXTENSIONS_SCOPE);
   const inspected = cfg.inspect<boolean | string>(AUTO_UPDATE_KEY);
 
   await cfg.update(AUTO_UPDATE_KEY, false, vscode.ConfigurationTarget.Global);
@@ -31,7 +31,7 @@ export async function disableVsCodeAutoUpdate(
   }
 
   for (const folder of vscode.workspace.workspaceFolders ?? []) {
-    const folderCfg = vscode.workspace.getConfiguration(VSCODE_SCOPE, folder.uri);
+    const folderCfg = vscode.workspace.getConfiguration(EXTENSIONS_SCOPE, folder.uri);
     const folderInspected = folderCfg.inspect<boolean | string>(AUTO_UPDATE_KEY);
     if (folderInspected?.workspaceFolderValue === undefined) continue;
 

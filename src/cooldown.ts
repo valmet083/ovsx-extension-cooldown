@@ -7,13 +7,10 @@ import {
   CheckResult,
   CooldownConfig,
   PendingUpdate,
-  RegistryKind,
   SerializedInstallTarget,
 } from './types';
 
 const DAY_MS = 86_400_000;
-const DEFAULT_VISUAL_STUDIO_MARKETPLACE_URL =
-  'https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery';
 const DEFAULT_OPEN_VSX_URL = 'https://open-vsx.org';
 
 export const CHECK_INTERVAL_HOURS = 3;
@@ -34,8 +31,6 @@ export function readConfig(): CooldownConfig {
     includePreRelease: c.get<boolean>('includePreRelease', false),
     perExtensionOverride: c.get<Record<string, number>>('perExtensionOverride', {}),
     ignored: c.get<string[]>('ignored', []),
-    registry: c.get<RegistryKind>('registry', 'visualstudio'),
-    visualStudioMarketplaceUrl: readVisualStudioMarketplaceUrl(c),
     openVsxUrl: c.get<string>(
       'openVsxUrl',
       DEFAULT_OPEN_VSX_URL,
@@ -128,7 +123,6 @@ export async function collectUpdates(
       latestVersion: meta.latest.version,
       ageDays,
       requiredDays: required,
-      registry: cfg.registry,
       installTargets: [],
     };
     entry.installTargets = serializeInstallTargets(registry.getInstallTargets(entry));
@@ -352,40 +346,4 @@ function notifyInstallFailure(
         output.show(true);
       }
     });
-}
-
-function readVisualStudioMarketplaceUrl(
-  cfg: vscode.WorkspaceConfiguration,
-): string {
-  const current = cfg.inspect<string>('visualStudioMarketplaceUrl');
-  if (hasConfiguredValue(current)) {
-    return cfg.get<string>(
-      'visualStudioMarketplaceUrl',
-      DEFAULT_VISUAL_STUDIO_MARKETPLACE_URL,
-    );
-  }
-
-  const legacy = cfg.inspect<string>('galleryUrl');
-  if (hasConfiguredValue(legacy)) {
-    return cfg.get<string>('galleryUrl', DEFAULT_VISUAL_STUDIO_MARKETPLACE_URL);
-  }
-
-  return DEFAULT_VISUAL_STUDIO_MARKETPLACE_URL;
-}
-
-function hasConfiguredValue<T>(
-  inspected:
-    | {
-        globalValue?: T;
-        workspaceValue?: T;
-        workspaceFolderValue?: T;
-      }
-    | undefined,
-): boolean {
-  return Boolean(
-    inspected &&
-      (inspected.globalValue !== undefined ||
-        inspected.workspaceValue !== undefined ||
-        inspected.workspaceFolderValue !== undefined),
-  );
 }

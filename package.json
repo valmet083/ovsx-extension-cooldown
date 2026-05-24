@@ -1,14 +1,14 @@
 {
   "name": "extension-cooldown",
   "displayName": "Extension Cooldown",
-  "description": "Hold off on installing VS Code extension updates until they have aged past a configurable cooldown period.",
-  "version": "0.1.0",
+  "description": "Hold off on installing editor extension updates until they have aged past a configurable cooldown period.",
+  "version": "0.1.1",
   "publisher": "valmet083",
   "license": "MIT",
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/valmet083/vscode-extension-cooldown.git"
+    "url": "https://github.com/valmet083/ovsx-extension-cooldown.git"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -20,7 +20,7 @@
     "extensions",
     "updates",
     "cooldown",
-    "marketplace",
+    "openvsx",
     "security"
   ],
   "extensionKind": [
@@ -53,8 +53,8 @@
         "title": "Extension Cooldown: Toggle Include Pre-Release"
       },
       {
-        "command": "extensionCooldown.disableVsCodeAutoUpdate",
-        "title": "Extension Cooldown: Disable VS Code Built-in Auto-Update"
+        "command": "extensionCooldown.disableBuiltInAutoUpdate",
+        "title": "Extension Cooldown: Disable Built-in Auto-Update"
       },
       {
         "command": "extensionCooldown.view.refresh",
@@ -145,19 +145,6 @@
     "configuration": {
       "title": "Extension Cooldown",
       "properties": {
-        "extensionCooldown.registry": {
-          "type": "string",
-          "enum": [
-            "visualstudio",
-            "openvsx"
-          ],
-          "enumDescriptions": [
-            "Use the Visual Studio Marketplace extensionquery API.",
-            "Use the Open VSX Registry API."
-          ],
-          "default": "visualstudio",
-          "description": "Extension registry used to check for updates."
-        },
         "extensionCooldown.days": {
           "type": "number",
           "default": 3,
@@ -190,24 +177,11 @@
           "default": [],
           "description": "Extension ids to exclude from cooldown management entirely."
         },
-        "extensionCooldown.visualStudioMarketplaceUrl": {
-          "type": "string",
-          "scope": "application",
-          "default": "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery",
-          "description": "Visual Studio Marketplace extensionquery endpoint used when extensionCooldown.registry is visualstudio."
-        },
         "extensionCooldown.openVsxUrl": {
           "type": "string",
           "scope": "application",
           "default": "https://open-vsx.org",
-          "description": "Open VSX Registry base URL used when extensionCooldown.registry is openvsx."
-        },
-        "extensionCooldown.galleryUrl": {
-          "type": "string",
-          "scope": "application",
-          "default": "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery",
-          "deprecationMessage": "Use extensionCooldown.visualStudioMarketplaceUrl instead.",
-          "description": "Deprecated legacy setting for the Visual Studio Marketplace extensionquery endpoint."
+          "description": "Open VSX Registry base URL used to check for extension updates."
         }
       }
     }
@@ -219,7 +193,6 @@
     "bundle": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=out/extension.js --sourcemap",
     "compile": "npm run clean && npm run check-types && npm run bundle",
     "package": "vsce package --no-dependencies",
-    "publish:marketplace": "vsce publish --no-dependencies",
     "publish:openvsx": "ovsx publish --no-dependencies",
     "watch": "tsc -watch -p ./"
   },
