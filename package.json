@@ -1,0 +1,238 @@
+{
+  "name": "extension-cooldown",
+  "displayName": "Extension Cooldown",
+  "description": "Hold off on installing VS Code extension updates until they have aged past a configurable cooldown period.",
+  "version": "0.1.0",
+  "publisher": "valmet083",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/valmet083/extension-cooldown.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "extensions",
+    "updates",
+    "cooldown",
+    "marketplace",
+    "security"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "extensionCooldown.checkNow",
+        "title": "Extension Cooldown: Check for Updates Now"
+      },
+      {
+        "command": "extensionCooldown.clearDismissed",
+        "title": "Extension Cooldown: Clear Skipped Versions"
+      },
+      {
+        "command": "extensionCooldown.setDays",
+        "title": "Extension Cooldown: Set Cooldown Days"
+      },
+      {
+        "command": "extensionCooldown.toggleAutoInstall",
+        "title": "Extension Cooldown: Toggle Auto-Install After Cooldown"
+      },
+      {
+        "command": "extensionCooldown.toggleIncludePreRelease",
+        "title": "Extension Cooldown: Toggle Include Pre-Release"
+      },
+      {
+        "command": "extensionCooldown.disableVsCodeAutoUpdate",
+        "title": "Extension Cooldown: Disable VS Code Built-in Auto-Update"
+      },
+      {
+        "command": "extensionCooldown.view.refresh",
+        "title": "Refresh",
+        "category": "Extension Cooldown",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "extensionCooldown.view.updateAll",
+        "title": "Update All Ready",
+        "category": "Extension Cooldown",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "extensionCooldown.view.installUpdate",
+        "title": "Install Update",
+        "category": "Extension Cooldown",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "extensionCooldown.view.skipUpdate",
+        "title": "Skip This Version",
+        "category": "Extension Cooldown",
+        "icon": "$(close)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "extensionCooldown",
+          "title": "Extension Cooldown",
+          "icon": "media/cooldown.svg"
+        }
+      ]
+    },
+    "views": {
+      "extensionCooldown": [
+        {
+          "id": "extensionCooldownView",
+          "name": "Updates",
+          "icon": "media/cooldown.svg",
+          "contextualTitle": "Extension Cooldown"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "extensionCooldownView",
+        "contents": "No registry data yet.\n[Check for Updates Now](command:extensionCooldown.view.refresh)\n\nUpdates will appear here once a check has run."
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "extensionCooldown.view.updateAll",
+          "when": "view == extensionCooldownView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "extensionCooldown.view.refresh",
+          "when": "view == extensionCooldownView",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "extensionCooldown.view.installUpdate",
+          "when": "view == extensionCooldownView && viewItem == extensionCooldown.ready",
+          "group": "inline@1"
+        },
+        {
+          "command": "extensionCooldown.view.installUpdate",
+          "when": "view == extensionCooldownView && viewItem == extensionCooldown.waiting",
+          "group": "inline@1"
+        },
+        {
+          "command": "extensionCooldown.view.skipUpdate",
+          "when": "view == extensionCooldownView && viewItem == extensionCooldown.ready",
+          "group": "inline@2"
+        },
+        {
+          "command": "extensionCooldown.view.skipUpdate",
+          "when": "view == extensionCooldownView && viewItem == extensionCooldown.waiting",
+          "group": "inline@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Extension Cooldown",
+      "properties": {
+        "extensionCooldown.registry": {
+          "type": "string",
+          "enum": [
+            "visualstudio",
+            "openvsx"
+          ],
+          "enumDescriptions": [
+            "Use the Visual Studio Marketplace extensionquery API.",
+            "Use the Open VSX Registry API."
+          ],
+          "default": "visualstudio",
+          "description": "Extension registry used to check for updates."
+        },
+        "extensionCooldown.days": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "description": "Default cooldown period in days. An update is offered only after this many days have passed since it was published."
+        },
+        "extensionCooldown.autoInstallAfterCooldown": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, install updates automatically once they pass the cooldown. When false, prompt the user."
+        },
+        "extensionCooldown.includePreRelease": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, treat pre-release versions as eligible updates. If false, only consider stable versions."
+        },
+        "extensionCooldown.perExtensionOverride": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Per-extension cooldown override in days, keyed by extension id (e.g. \"ms-python.python\": 0)."
+        },
+        "extensionCooldown.ignored": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extension ids to exclude from cooldown management entirely."
+        },
+        "extensionCooldown.visualStudioMarketplaceUrl": {
+          "type": "string",
+          "scope": "application",
+          "default": "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery",
+          "description": "Visual Studio Marketplace extensionquery endpoint used when extensionCooldown.registry is visualstudio."
+        },
+        "extensionCooldown.openVsxUrl": {
+          "type": "string",
+          "scope": "application",
+          "default": "https://open-vsx.org",
+          "description": "Open VSX Registry base URL used when extensionCooldown.registry is openvsx."
+        },
+        "extensionCooldown.galleryUrl": {
+          "type": "string",
+          "scope": "application",
+          "default": "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery",
+          "deprecationMessage": "Use extensionCooldown.visualStudioMarketplaceUrl instead.",
+          "description": "Deprecated legacy setting for the Visual Studio Marketplace extensionquery endpoint."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "clean": "node -e \"require('fs').rmSync('out',{recursive:true,force:true})\"",
+    "check-types": "tsc -p ./ --noEmit",
+    "bundle": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=out/extension.js --sourcemap",
+    "compile": "npm run clean && npm run check-types && npm run bundle",
+    "package": "vsce package --no-dependencies",
+    "publish:marketplace": "vsce publish --no-dependencies",
+    "publish:openvsx": "ovsx publish --no-dependencies",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@types/semver": "^7.5.8",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.28.0",
+    "ovsx": "^0.10.12",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "semver": "^7.6.0"
+  }
+}
