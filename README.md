@@ -60,6 +60,7 @@ Extension Cooldown checks Open VSX by default. You can point it at a compatible 
 
 ## Limitations
 
+- Visual Studio Marketplace is not supported. This extension only queries Open VSX, so editors that use Visual Studio Marketplace by default (such as VSCode) will not find updates through this extension. See [Open VSX-compatible editors](https://www.eclipse.org/legal/open-vsx-registry-faq/) for the supported ecosystem.
 - The extension needs network access to check Open VSX.
 - Extensions that are not available on Open VSX are not managed.
 - Registry URL settings are application-scoped so a workspace cannot silently redirect update checks to a custom host.

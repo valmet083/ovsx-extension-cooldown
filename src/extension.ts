@@ -9,7 +9,7 @@ import {
   runCooldownCheck,
 } from './cooldown';
 import { State } from './state';
-import { disableVsCodeAutoUpdate } from './autoUpdateGuard';
+import { disableBuiltInAutoUpdate } from './autoUpdateGuard';
 import { CooldownStatusBar } from './statusBar';
 import { CooldownTreeProvider } from './treeView';
 import type { UpdateNode } from './treeView';
@@ -54,10 +54,10 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('extensionCooldown.toggleIncludePreRelease', async () => {
       await pickIncludePreRelease(output);
     }),
-    vscode.commands.registerCommand('extensionCooldown.disableVsCodeAutoUpdate', async () => {
-      await disableVsCodeAutoUpdate(output);
+    vscode.commands.registerCommand('extensionCooldown.disableBuiltInAutoUpdate', async () => {
+      await disableBuiltInAutoUpdate(output);
       void vscode.window.showInformationMessage(
-        'Extension Cooldown: VS Code extensions.autoUpdate disabled.',
+        'Extension Cooldown: built-in extension auto-update disabled.',
       );
     }),
     vscode.commands.registerCommand('extensionCooldown.view.refresh', async () => {

@@ -1,14 +1,14 @@
 {
   "name": "extension-cooldown",
   "displayName": "Extension Cooldown",
-  "description": "Hold off on installing VS Code extension updates until they have aged past a configurable cooldown period.",
+  "description": "Hold off on installing editor extension updates until they have aged past a configurable cooldown period.",
   "version": "0.1.1",
   "publisher": "valmet083",
   "license": "MIT",
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/valmet083/vscode-extension-cooldown.git"
+    "url": "https://github.com/valmet083/ovsx-extension-cooldown.git"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -53,8 +53,8 @@
         "title": "Extension Cooldown: Toggle Include Pre-Release"
       },
       {
-        "command": "extensionCooldown.disableVsCodeAutoUpdate",
-        "title": "Extension Cooldown: Disable VS Code Built-in Auto-Update"
+        "command": "extensionCooldown.disableBuiltInAutoUpdate",
+        "title": "Extension Cooldown: Disable Built-in Auto-Update"
       },
       {
         "command": "extensionCooldown.view.refresh",

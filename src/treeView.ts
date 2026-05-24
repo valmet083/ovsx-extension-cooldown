@@ -5,7 +5,7 @@ import {
   onCheckResult,
   readConfig,
 } from './cooldown';
-import { isVsCodeAutoUpdateActive } from './autoUpdateGuard';
+import { isBuiltInAutoUpdateActive } from './autoUpdateGuard';
 import { CheckResult, PendingUpdate } from './types';
 
 type SectionId = 'ready' | 'waiting' | 'setting' | 'status';
@@ -183,7 +183,7 @@ function settingNodes(): StatusNode[] {
 }
 
 function statusNodes(result: CheckResult | undefined): StatusNode[] {
-  const autoUpdateOn = isVsCodeAutoUpdateActive();
+  const autoUpdateOn = isBuiltInAutoUpdateActive();
   const nodes: StatusNode[] = [
     {
       kind: 'status',
@@ -209,7 +209,9 @@ function statusNodes(result: CheckResult | undefined): StatusNode[] {
       label: 'Built-in auto-update',
       description: autoUpdateOn ? 'on - bypasses cooldown' : 'off',
       iconId: autoUpdateOn ? 'warning' : 'shield',
-      commandId: autoUpdateOn ? 'extensionCooldown.disableVsCodeAutoUpdate' : undefined,
+      commandId: autoUpdateOn
+        ? 'extensionCooldown.disableBuiltInAutoUpdate'
+        : undefined,
       tooltip: autoUpdateOn
         ? 'Click to disable built-in auto-update'
         : 'Built-in auto-update is disabled. Cooldown is in effect.',

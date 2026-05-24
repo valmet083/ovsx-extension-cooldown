@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { isVsCodeAutoUpdateActive } from './autoUpdateGuard';
+import { isBuiltInAutoUpdateActive } from './autoUpdateGuard';
 
 export class CooldownStatusBar implements vscode.Disposable {
   private readonly item: vscode.StatusBarItem;
@@ -25,10 +25,10 @@ export class CooldownStatusBar implements vscode.Disposable {
   }
 
   update(): void {
-    if (isVsCodeAutoUpdateActive()) {
+    if (isBuiltInAutoUpdateActive()) {
       this.item.text = '$(warning) Cooldown bypassed';
       this.item.tooltip =
-        'VS Code built-in auto-update is on. Extension Cooldown is bypassed.\nClick to open the Extension Cooldown panel.';
+        'Built-in extension auto-update is on. Extension Cooldown is bypassed.\nClick to open the Extension Cooldown panel.';
       this.item.backgroundColor = new vscode.ThemeColor(
         'statusBarItem.warningBackground',
       );
